@@ -1,0 +1,112 @@
+.form {
+    display: grid;
+    gap: 14px;
+}
+
+.form h3 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.form label {
+    display: grid;
+    gap: 6px;
+    font-size: 14px;
+}
+
+.form input {
+    height: 44px;
+    padding: 0 12px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+}
+
+.form input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: var(--focus-ring);
+}
+
+.form button[type="submit"] {
+    height: 46px;
+    border-radius: var(--radius);
+    border: none;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 12px 22px rgba(37, 99, 235, 0.22);
+}
+
+.form button[type="submit"]:hover {
+    background: var(--primary-hover);
+}
+
+.floating-input {
+    position: relative;
+}
+
+.floating-input input {
+    width: 100%;
+    padding: 22px 16px 10px;
+    border-radius: var(--radius-lg);
+}
+
+.floating-input label {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    background: #fff;
+    padding: 0 6px;
+    pointer-events: none;
+    transition: 0.2s ease;
+}
+
+.floating-input.filled label,
+.floating-input:focus-within label {
+    top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.suggestions {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    list-style: none;
+    padding: 6px 0;
+    margin: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    z-index: 20;
+}
+
+.suggestion {
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+.suggestion strong {
+    display: block;
+    font-weight: 600;
+}
+
+.suggestion-sub {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.suggestion:hover,
+.suggestion.active {
+    background: #f3f4f6;
+}
+
+.suggestion.muted {
+    color: #9ca3af;
+    cursor: default;
+}

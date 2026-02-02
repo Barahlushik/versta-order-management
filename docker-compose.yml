@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: versta-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: versta-orders_db
+      POSTGRES_USER: mark-kriger
+      POSTGRES_PASSWORD: moon
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mark-kriger -d versta-orders_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgweb:
+    image: sosedoff/pgweb
+    container_name: versta-pgweb
+    depends_on:
+      postgres: 
+        condition: service_healthy
+    environment:
+      PGWEB_DATABASE_URL: postgres://mark-kriger:moon@postgres:5432/versta-orders_db?sslmode=disable
+    ports:
+      - "8081:8081"
+
+  order-service:
+    build:
+      context: ./order-service/delivery
+    container_name: versta-order-service
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=versta-orders_db;Username=mark-kriger;Password=moon
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./order-page
+    container_name: versta-frontend
+    depends_on:
+      - order-service
+    ports:
+      - "5173:5173"
+
+volumes:
+  postgres_data:
